@@ -1,0 +1,188 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Concepts and Operations</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=Source+Sans+3:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: a single reading column (~68ch) with full-width bands for the mechanism diagram and the example cards. */
+:root {
+  --bg: #f6f4ee;
+  --surface: #fffdf8;
+  --surface-2: #eeeae0;
+  --fg: #1d2a2e;
+  --muted: #5b6b70;
+  --line: #d8d2c3;
+  --accent: #0f6b6e;
+  --accent-soft: #d9ecea;
+  --warn: #9a5b00;
+  --warn-soft: #f6e7c8;
+  --stop: #9b2f2f;
+  --stop-soft: #f3dcdc;
+  --engine: #3c5a9a;
+  --engine-soft: #dde5f5;
+  --registry: #6b4b9a;
+  --registry-soft: #e8dff3;
+  --display: "Newsreader", "Iowan Old Style", Georgia, serif;
+  --body: "Source Sans 3", "Segoe UI", Helvetica, Arial, sans-serif;
+  --mono: "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #15191b; --surface: #1d2326; --surface-2: #252c30; --fg: #e8e4da; --muted: #a2adb1; --line: #39434a;
+    --accent: #5fc2c0; --accent-soft: #163a3b; --warn: #e2a84a; --warn-soft: #3d2e12; --stop: #e07a7a; --stop-soft: #3f1f1f;
+    --engine: #8fa9e6; --engine-soft: #1f2a44; --registry: #b899e6; --registry-soft: #2c2140;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #15191b; --surface: #1d2326; --surface-2: #252c30; --fg: #e8e4da; --muted: #a2adb1; --line: #39434a;
+  --accent: #5fc2c0; --accent-soft: #163a3b; --warn: #e2a84a; --warn-soft: #3d2e12; --stop: #e07a7a; --stop-soft: #3f1f1f;
+  --engine: #8fa9e6; --engine-soft: #1f2a44; --registry: #b899e6; --registry-soft: #2c2140;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--fg); font-family: var(--body); font-size: 17px; line-height: 1.55; margin: 0; }
+.wrap { max-width: 980px; margin: 0 auto; padding-block: 40px 72px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+h1, h2, h3 { font-family: var(--display); font-weight: 500; line-height: 1.15; text-wrap: balance; margin: 0; }
+h1 { font-size: clamp(34px, 5vw, 50px); letter-spacing: -0.01em; }
+h2 { font-size: clamp(25px, 3.2vw, 32px); margin-top: 56px; padding-top: 18px; border-top: 1px solid var(--line); }
+h3 { font-size: 21px; }
+p { margin: 0; max-width: 68ch; }
+.stack > * + * { margin-top: 14px; }
+.eyebrow { font-family: var(--body); font-size: 12.5px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.lede { font-size: 20px; color: var(--fg); max-width: 62ch; }
+.muted { color: var(--muted); }
+code, .id { font-family: var(--mono); font-size: 0.86em; background: var(--surface-2); padding: 1px 5px; border-radius: 4px; white-space: nowrap; }
+.status { display: flex; gap: 12px; align-items: flex-start; flex-wrap: wrap; background: var(--warn-soft); border-left: 4px solid var(--warn); padding: 12px 16px; margin-top: 26px; max-width: 68ch; font-size: 15.5px; }
+.status b { color: var(--warn); }
+.two { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 18px; margin-top: 22px; }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 20px 22px; min-width: 0; }
+.panel.engine { border-top: 5px solid var(--engine); }
+.panel.registry { border-top: 5px solid var(--registry); }
+.panel h3 { margin-bottom: 6px; }
+.panel .who { font-size: 13px; color: var(--muted); margin-bottom: 12px; }
+.panel ul { margin: 10px 0 0; padding-left: 18px; }
+.panel li + li { margin-top: 6px; }
+.tag { display: inline-block; font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; padding: 2px 8px; border-radius: 999px; }
+.tag.engine { background: var(--engine-soft); color: var(--engine); }
+.tag.registry { background: var(--registry-soft); color: var(--registry); }
+table { border-collapse: collapse; width: 100%; font-size: 15.5px; }
+.tablewrap { overflow-x: auto; margin-top: 18px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
+th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-size: 12.5px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); font-weight: 600; background: var(--surface-2); }
+tr:last-child td { border-bottom: 0; }
+/* The mechanism: four stations with arrows, stacking on narrow screens */
+.flow { display: grid; grid-template-columns: 1fr auto 1fr auto 1fr auto 1fr; gap: 10px; align-items: stretch; margin-top: 24px; }
+.station { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 16px 16px 18px; min-width: 0; display: flex; flex-direction: column; gap: 8px; }
+.station .step { font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); }
+.station h3 { font-size: 19px; }
+.station p { font-size: 15px; color: var(--muted); }
+.station .ex { margin-top: auto; font-family: var(--mono); font-size: 12.5px; line-height: 1.45; background: var(--surface-2); border-radius: 6px; padding: 8px 10px; white-space: normal; overflow-wrap: anywhere; }
+.station.engine { border-top: 5px solid var(--engine); }
+.station.bridge { border-top: 5px solid var(--accent); }
+.station.registry { border-top: 5px solid var(--registry); }
+.station.lesson { border-top: 5px solid var(--fg); }
+.arrow { align-self: center; color: var(--muted); font-size: 26px; line-height: 1; padding: 0 2px; }
+@media (max-width: 760px) { .flow { grid-template-columns: 1fr; } .arrow { transform: rotate(90deg); justify-self: center; } }
+.gaps { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-top: 22px; }
+.gap { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 18px 20px; min-width: 0; }
+.gap h3 { font-size: 19px; margin-bottom: 6px; }
+.gap p { font-size: 15.5px; }
+/* Examples: each a card with four labelled rows */
+.ex-grid { display: grid; gap: 18px; margin-top: 22px; }
+.example { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+.example header { display: flex; gap: 12px; align-items: baseline; flex-wrap: wrap; padding: 16px 22px 12px; border-bottom: 1px solid var(--line); background: var(--surface-2); }
+.example header .num { font-family: var(--display); font-size: 30px; line-height: 1; color: var(--accent); font-weight: 500; min-width: 1.2em; }
+.example header h3 { font-size: 21px; }
+.example header .kind { margin-left: auto; }
+.rows { display: grid; grid-template-columns: 150px 1fr; }
+.rows > div { padding: 12px 22px; border-bottom: 1px solid var(--line); min-width: 0; font-size: 15.5px; }
+.rows > div:nth-last-child(-n+2) { border-bottom: 0; }
+.rows .k { font-size: 12.5px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); padding-top: 15px; }
+.rows .k.engine { color: var(--engine); } .rows .k.bridge { color: var(--accent); } .rows .k.registry { color: var(--registry); }
+.rows .v p + p { margin-top: 6px; }
+.teacher { background: var(--accent-soft); border-radius: 8px; padding: 10px 14px; font-style: italic; }
+.teacher.stop { background: var(--stop-soft); }
+.teacher.warn { background: var(--warn-soft); }
+@media (max-width: 560px) { .rows { grid-template-columns: 1fr; } .rows > div { border-bottom: 0; padding-block: 6px; } .rows .k { padding-top: 12px; } .rows .v { padding-bottom: 12px; border-bottom: 1px solid var(--line); } .rows > div:nth-last-child(-n+2) { border-bottom: 0; } }
+.kind.ok { background: var(--accent-soft); color: var(--accent); }
+.kind.warn { background: var(--warn-soft); color: var(--warn); }
+.kind.stop { background: var(--stop-soft); color: var(--stop); }
+.shapes { counter-reset: shape; list-style: none; padding: 0; margin: 20px 0 0; display: grid; gap: 10px; max-width: 72ch; }
+.shapes li { counter-increment: shape; position: relative; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px 14px 64px; }
+.shapes li::before { content: counter(shape); position: absolute; left: 18px; top: 14px; font-family: var(--display); font-size: 28px; line-height: 1; color: var(--accent); }
+.shapes li b { display: block; font-size: 17px; }
+.shapes li span { display: block; margin-top: 4px; font-size: 15.5px; color: var(--muted); }
+.check { list-style: none; padding: 0; margin: 20px 0 0; display: grid; gap: 10px; max-width: 72ch; }
+.check li { position: relative; padding-left: 32px; font-size: 16px; }
+.check li::before { content: ""; position: absolute; left: 0; top: 4px; width: 18px; height: 18px; border: 2px solid var(--accent); border-radius: 4px; }
+.sources { margin-top: 56px; padding-top: 18px; border-top: 1px solid var(--line); font-size: 14.5px; color: var(--muted); }
+.sources ul { padding-left: 18px; margin: 8px 0 0; }
+.sources li + li { margin-top: 4px; }
+a { color: var(--accent); }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+
+.chips { display:flex; flex-wrap:wrap; gap:6px; margin-top:8px; }
+.chip { font-size:13.5px; padding:3px 9px; border-radius:999px; background: var(--surface-2); border:1px solid var(--line); }
+.chip.cluster { background: var(--accent-soft); border-color: transparent; color: var(--accent); font-weight:600; }
+.chip.cluster small { font-weight:400; opacity:.8; }
+.chip.eng { background: color-mix(in srgb, var(--engine) 12%, transparent); border-color: transparent; color: var(--engine); }
+.fam { font-family: var(--display); font-size: 22px; margin-top: 34px; }
+.cls { display:grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap:14px; margin-top:12px; }
+.cl { background: var(--surface); border:1px solid var(--line); border-radius:10px; padding:16px 18px; min-width:0; }
+.cl h3 { font-size:18px; color: var(--accent); }
+.cl.plain h3 { color: var(--fg); }
+.cl .sub b { color: var(--accent); }
+.cl .count { font-family: var(--body); font-size:13px; color: var(--muted); font-weight:400; margin-left:6px; }
+.cl .sub { margin-top:12px; padding-top:10px; border-top:1px dashed var(--line); font-size:15px; }
+.cl.plain { border-style: dashed; }
+.ops td:first-child { font-weight:600; white-space:nowrap; }
+</style>
+<div class="wrap">
+  <div class="eyebrow">Recommendation engine · reference</div>
+  <h1 style="margin-top:10px">Concepts and Operations</h1>
+  <p class="lede" style="margin-top:16px">Everything the skill registry knows today, as seeded in the curriculum authoring tool: 209 concepts, 5 operations, and the rules that relate them. A skill is one operation applied to one concept.</p>
+  <div class="status"><span><b>Reference, as of 3 November 2026.</b> Read straight from the registry's seed files. The relations between concepts are drafts the curriculum team still has to validate. Companion to <a href="https://claude.ai/artifact/HogrkJKdZ3fpRJ4sq4yR5N">From Diagnostic to Lesson</a> and <a href="https://claude.ai/artifact/5DuTMMMGcRStNBGv1h4Bn8">Recommendation Engine: Shapes</a>.</span></div>
+
+  <h2>1. The five operations</h2>
+  <p>An operation is what the student does with a concept. The registry has five, and an order between them.</p>
+  <div class="tablewrap"><table class="ops">
+    <tr><th>Operation</th><th>What the student does</th><th>Example on short e</th></tr>
+    <tr><td>Identify</td><td>Recognises the sound, the letter or the pattern.</td><td>Sees <em>e</em>, says /ĕ/.</td></tr>
+    <tr><td>Segment</td><td>Breaks a spoken word into its sounds or syllables.</td><td>Hears "bed", gives /b/ /ĕ/ /d/.</td></tr>
+    <tr><td>Blend</td><td>Joins sounds or syllables into a spoken word.</td><td>Hears /b/ /ĕ/ /d/, says "bed".</td></tr>
+    <tr><td>Decode</td><td>Reads a written word.</td><td>Reads "bed", "pet", "net".</td></tr>
+    <tr><td>Encode</td><td>Spells a word, by hand or with letter tiles.</td><td>Writes "bed".</td></tr>
+  </table></div>
+  <p style="margin-top:14px"><b>The order.</b> Identify comes before decode. Blend comes before decode. Decode comes before encode. Segment comes before encode. This is what lets a recommendation say "introduce it first, then read it, then spell it".</p>
+  <p class="muted" style="margin-top:10px">Not every operation applies to every concept. A phoneme is identified, segmented and blended, never decoded, since nothing is written. A grapheme is only identified. The registry declares this for 43 concepts so far (section 4); for the other 166, nothing is declared yet.</p>
+
+  <h2>2. How the concepts are organised</h2>
+  <p>A concept is the thing being learned. 189 are <b>atomic</b>, the smallest thing a lesson can target: short e, the digraph <em>sh</em>, the suffix <em>-ed</em>. 20 are <b>clusters</b>, a family of atomics that is known when all its members are: Short Vowels, Digraph, Closed Syllable. A cluster can contain clusters: Closed Syllable contains Short Vowels. 26 atomics belong to no cluster.</p>
+  <p>Besides membership, the registry records 60 prerequisite claims between concepts (some scoped to an operation: consonants before closed syllable, for decode and encode) and 43 "teach with" pairings (chunk <em>all</em> is taught with welded <em>am</em> and <em>an</em>).</p>
+
+  <h2>3. All 209 concepts, by family</h2>
+  <p>Each card is a cluster, its name in blue with its member count; a blue name inside a card is a cluster within that cluster. The chips are atomic concepts. The dashed card gathers the atomics of the family that belong to no cluster. The family headings are this page's grouping, for reading; the registry itself knows only clusters and members.</p>
+  <h3 class="fam">Sounds, letters and syllables, the foundations</h3><div class="cls"><div class="cl plain"><h3>On their own <span class="count">10 concepts</span></h3><div class="chips"><span class="chip">Phoneme</span><span class="chip">Grapheme</span><span class="chip">Syllable</span><span class="chip">Vowels</span><span class="chip">Short Vowel Sounds</span><span class="chip">Long Vowel Sounds</span><span class="chip">R-Controlled Vowel Sounds</span><span class="chip">“Other” Vowel Sounds</span><span class="chip">Schwa</span><span class="chip">Vowel Length</span></div></div><div class="cl"><h3>Consonants <span class="count">21 members</span></h3><div class="chips"><span class="chip">Consonant b</span><span class="chip">Consonant d</span><span class="chip">Consonant f</span><span class="chip">Consonant h</span><span class="chip">Consonant j</span><span class="chip">Consonant k</span><span class="chip">Consonant l</span><span class="chip">Consonant m</span><span class="chip">Consonant n</span><span class="chip">Consonant p</span><span class="chip">Consonant r</span><span class="chip">Consonant s</span><span class="chip">Consonant t</span><span class="chip">Consonant v</span><span class="chip">Consonant w</span><span class="chip">x = /ks/</span><span class="chip">qu = /kw/</span><span class="chip">s = /z/</span><span class="chip">y as a consonant</span></div><div class="sub"><b>Consonant c</b> <span class="muted">(2)</span><div class="chips"><span class="chip">Soft c</span><span class="chip">Hard c</span></div></div><div class="sub"><b>Consonant g</b> <span class="muted">(2)</span><div class="chips"><span class="chip">Soft g</span><span class="chip">Hard g</span></div></div></div></div><h3 class="fam">The closed syllable and what lives inside it</h3><div class="cls"><div class="cl plain"><h3>On their own <span class="count">1 concepts</span></h3><div class="chips"><span class="chip">Closed Syllable Pattern</span></div></div><div class="cl"><h3>Closed Syllable <span class="count">10 members</span></h3><div class="chips"><span class="chip">Chunk all</span><span class="chip">Closed syllable exception: -ind</span><span class="chip">Closed syllable exception: -old</span><span class="chip">Closed syllable exception: -olt</span><span class="chip">Closed syllable exception: -ild</span><span class="chip">Closed syllable exception: -ost</span></div><div class="sub"><b>Short Vowels</b> <span class="muted">(6)</span><div class="chips"><span class="chip">Short a</span><span class="chip">Short e</span><span class="chip">Short i</span><span class="chip">Short o</span><span class="chip">Short u</span><span class="chip">Short y (as in gym)</span></div></div><div class="sub"><b>Welded Sounds</b> <span class="muted">(2)</span><div class="chips"><span class="chip">Welded am</span><span class="chip">Welded an</span></div></div><div class="sub"><b>ng/nk Chunk</b> <span class="muted">(8)</span><div class="chips"><span class="chip">Chunk ang</span><span class="chip">Chunk ing</span><span class="chip">Chunk ong</span><span class="chip">Chunk ung</span><span class="chip">Chunk ank</span><span class="chip">Chunk ink</span><span class="chip">Chunk onk</span><span class="chip">Chunk unk</span></div></div><div class="sub"><b>Double Trouble</b> <span class="muted">(4)</span><div class="chips"><span class="chip">Double ff (as in cuff)</span><span class="chip">Double ll (as in bell)</span><span class="chip">Double ss (as in bliss)</span><span class="chip">Double zz (as in buzz)</span></div></div></div><div class="cl"><h3>Blends <span class="count">3 members</span></h3><div class="chips"><span class="chip">2-Sound Blend</span><span class="chip">3-Sound Blend</span><span class="chip">Digraph Blend</span></div></div><div class="cl"><h3>Digraph <span class="count">7 members</span></h3><div class="chips"><span class="chip">Digraph sh</span><span class="chip">Digraph ch</span><span class="chip">Digraph th</span><span class="chip">Digraph wh</span><span class="chip">Digraph ph</span><span class="chip">Digraph ck</span><span class="chip">Digraph ng</span></div></div><div class="cl"><h3>Trigraph <span class="count">2 members</span></h3><div class="chips"><span class="chip">Trigraph tch</span><span class="chip">Trigraph dge</span></div></div></div><h3 class="fam">The other syllable types</h3><div class="cls"><div class="cl plain"><h3>On their own <span class="count">5 concepts</span></h3><div class="chips"><span class="chip">Open Syllable Pattern</span><span class="chip">VCe Syllable Pattern</span><span class="chip">Vowel Team Syllable Pattern</span><span class="chip">R-Controlled Syllable Pattern</span><span class="chip">Consonant-le Syllable Pattern</span></div></div><div class="cl"><h3>Open Syllable <span class="count">7 members</span></h3><div class="chips"><span class="chip">Open a (as in apron)</span><span class="chip">Open e (as in be)</span><span class="chip">Open i (as in bridle)</span><span class="chip">Open o (as in banjo)</span><span class="chip">Open u (as in bugle)</span><span class="chip">Open y (as in by)</span><span class="chip">Open y (as in army)</span></div></div><div class="cl"><h3>VCe Syllable <span class="count">6 members</span></h3><div class="chips"><span class="chip">Split vowel a_e (as in bake)</span><span class="chip">Split vowel i_e (as in bide)</span><span class="chip">Split vowel o_e (as in alcove)</span><span class="chip">Split vowel u_e (as in cube)</span><span class="chip">Split vowel u_e (as in flute)</span><span class="chip">Split vowel e_e (as in athlete)</span></div></div><div class="cl"><h3>Vowel Team Syllable <span class="count">20 members</span></h3><div class="chips"><span class="chip">Vowel team ai (as in aid)</span><span class="chip">Vowel team ay (as in day)</span><span class="chip">Vowel team eigh (as in eight)</span><span class="chip">Vowel team ea (as in bead)</span><span class="chip">Vowel team ee (as in beef)</span><span class="chip">Vowel team ie (as in brief)</span><span class="chip">Vowel team ey (as in key)</span><span class="chip">Vowel team oa (as in boat)</span><span class="chip">Vowel team ow (as in blow)</span><span class="chip">Vowel team ow (as in brown)</span><span class="chip">Vowel team ou (as in cloud)</span><span class="chip">Vowel team oi (as in boil)</span><span class="chip">Vowel team oy (as in boy)</span><span class="chip">Vowel team aw (as in awful)</span><span class="chip">Vowel team au (as in applaud)</span><span class="chip">Vowel team igh (as in bright)</span><span class="chip">Vowel team oo (as in balloon)</span><span class="chip">Vowel team oo (as in book)</span><span class="chip">Vowel team ew (as in blew)</span><span class="chip">Vowel team ue (as in blue)</span></div></div><div class="cl"><h3>R-Controlled Syllable <span class="count">11 members</span></h3><div class="chips"><span class="chip">R-controlled ar (as in alarm)</span><span class="chip">R-controlled or (as in accord)</span><span class="chip">R-controlled er (as in after)</span><span class="chip">R-controlled ir (as in affirm)</span><span class="chip">R-controlled ur (as in blur)</span><span class="chip">R-controlled ore (as in before)</span><span class="chip">R-controlled oor (as in door)</span><span class="chip">R-controlled our (as in court)</span><span class="chip">R-controlled oar (as in aboard)</span><span class="chip">R-controlled ear (as in earn)</span><span class="chip">R-controlled wor (as in work)</span></div></div><div class="cl"><h3>Consonant-le Syllable <span class="count">10 members</span></h3><div class="chips"><span class="chip">Consonant-le -ble</span><span class="chip">Consonant-le -dle</span><span class="chip">Consonant-le -tle</span><span class="chip">Consonant-le -gle</span><span class="chip">Consonant-le -kle</span><span class="chip">Consonant-le -ple</span><span class="chip">Consonant-le -fle</span><span class="chip">Consonant-le -sle</span><span class="chip">Consonant-le -cle</span><span class="chip">Consonant-le -zle</span></div></div></div><h3 class="fam">Silent letters and spelling rules</h3><div class="cls"><div class="cl plain"><h3>On their own <span class="count">3 concepts</span></h3><div class="chips"><span class="chip">Silent Letter</span><span class="chip">Silent e (not VCe)</span><span class="chip">k before e, i, y</span></div></div><div class="cl"><h3>Silent-Letter Combos <span class="count">4 members</span></h3><div class="chips"><span class="chip">Silent-letter combo kn</span><span class="chip">Silent-letter combo wr</span><span class="chip">Silent-letter combo gn</span><span class="chip">Silent-letter combo mb</span></div></div><div class="cl"><h3>Spelling Rules <span class="count">3 members</span></h3><div class="chips"><span class="chip">Drop the e Rule</span><span class="chip">Change y to i Rule</span><span class="chip">1-1-1 Doubling</span></div></div></div><h3 class="fam">Word parts</h3><div class="cls"><div class="cl plain"><h3>On their own <span class="count">1 concepts</span></h3><div class="chips"><span class="chip">Latin chunk tion</span></div></div><div class="cl"><h3>Prefix <span class="count">21 members</span></h3><div class="chips"><span class="chip">Prefix re-</span><span class="chip">Prefix un-</span><span class="chip">Prefix in-</span><span class="chip">Prefix con-</span><span class="chip">Prefix dis-</span><span class="chip">Prefix ex-</span><span class="chip">Prefix com-</span><span class="chip">Prefix sub-</span><span class="chip">Prefix en-</span><span class="chip">Prefix pro-</span><span class="chip">Prefix trans-</span><span class="chip">Prefix de-</span><span class="chip">Prefix im-</span><span class="chip">Prefix sur-</span><span class="chip">Prefix up-</span><span class="chip">Prefix fore-</span><span class="chip">Prefix mis-</span><span class="chip">Prefix e-</span><span class="chip">Prefix di-</span><span class="chip">Prefix em-</span><span class="chip">Prefix non-</span></div></div><div class="cl"><h3>Suffix <span class="count">20 members</span></h3><div class="chips"><span class="chip">Suffix -s</span><span class="chip">Suffix -ing</span><span class="chip">Suffix -y</span><span class="chip">Suffix -ed</span><span class="chip">Suffix -es</span><span class="chip">Suffix -er</span><span class="chip">Suffix -est</span><span class="chip">Suffix -ish</span><span class="chip">Suffix -ful</span><span class="chip">Suffix -less</span><span class="chip">Suffix -al</span><span class="chip">Suffix -dom</span><span class="chip">Suffix -ness</span><span class="chip">Suffix -ment</span><span class="chip">Suffix -en</span><span class="chip">Suffix -ist</span><span class="chip">Suffix -ant</span><span class="chip">Suffix -ly</span><span class="chip">Suffix -age</span><span class="chip">Suffix -ship</span></div></div></div><h3 class="fam">Sight words taught as concepts</h3><div class="cls"><div class="cl plain"><h3>On their own <span class="count">6 concepts</span></h3><div class="chips"><span class="chip">put</span><span class="chip">is</span><span class="chip">as</span><span class="chip">has</span><span class="chip">his</span><span class="chip">was</span></div></div></div>
+
+  <h2>4. Operations declared per concept</h2>
+  <p>For these 43 concepts the registry says which operations apply. The others are not declared yet, which means a lesson or an item may use any of the five until the curriculum team says otherwise.</p>
+  <div class="tablewrap"><table>
+    <tr><th>Concept</th><th>Operations it admits</th></tr>
+    <tr><td>Phoneme</td><td>Identify, Segment, Blend</td></tr><tr><td>Grapheme</td><td>Identify</td></tr><tr><td>Syllable</td><td>Identify, Segment, Blend</td></tr><tr><td>Vowels</td><td>Identify</td></tr><tr><td>Closed Syllable Pattern</td><td>Identify</td></tr><tr><td>Welded am</td><td>Identify, Blend, Decode, Encode</td></tr><tr><td>Welded an</td><td>Identify, Blend, Decode, Encode</td></tr><tr><td>Chunk all</td><td>Identify, Blend, Decode, Encode</td></tr><tr><td>Chunk ang</td><td>Identify, Blend, Decode, Encode</td></tr><tr><td>Chunk ing</td><td>Identify, Blend, Decode, Encode</td></tr><tr><td>Chunk ong</td><td>Identify, Blend, Decode, Encode</td></tr><tr><td>Chunk ung</td><td>Identify, Blend, Decode, Encode</td></tr><tr><td>Chunk ank</td><td>Identify, Blend, Decode, Encode</td></tr><tr><td>Chunk ink</td><td>Identify, Blend, Decode, Encode</td></tr><tr><td>Chunk onk</td><td>Identify, Blend, Decode, Encode</td></tr><tr><td>Chunk unk</td><td>Identify, Blend, Decode, Encode</td></tr><tr><td>Double ff (as in cuff)</td><td>Identify, Decode, Encode</td></tr><tr><td>Double ll (as in bell)</td><td>Identify, Decode, Encode</td></tr><tr><td>Double ss (as in bliss)</td><td>Identify, Decode, Encode</td></tr><tr><td>Double zz (as in buzz)</td><td>Identify, Decode, Encode</td></tr><tr><td>x = /ks/</td><td>Identify, Blend, Decode, Encode</td></tr><tr><td>qu = /kw/</td><td>Identify, Blend, Decode, Encode</td></tr><tr><td>s = /z/</td><td>Identify, Decode, Encode</td></tr><tr><td>k before e, i, y</td><td>Identify, Encode</td></tr><tr><td>put</td><td>Decode, Encode</td></tr><tr><td>is</td><td>Decode, Encode</td></tr><tr><td>as</td><td>Decode, Encode</td></tr><tr><td>has</td><td>Decode, Encode</td></tr><tr><td>his</td><td>Decode, Encode</td></tr><tr><td>was</td><td>Decode, Encode</td></tr><tr><td>Open Syllable Pattern</td><td>Identify</td></tr><tr><td>VCe Syllable Pattern</td><td>Identify</td></tr><tr><td>Vowel Team Syllable Pattern</td><td>Identify</td></tr><tr><td>Short Vowel Sounds</td><td>Identify, Segment, Blend</td></tr><tr><td>Long Vowel Sounds</td><td>Identify, Segment, Blend</td></tr><tr><td>R-Controlled Vowel Sounds</td><td>Identify, Segment, Blend</td></tr><tr><td>“Other” Vowel Sounds</td><td>Identify, Segment, Blend</td></tr><tr><td>R-Controlled Syllable Pattern</td><td>Identify</td></tr><tr><td>Consonant-le Syllable Pattern</td><td>Identify</td></tr><tr><td>Drop the e Rule</td><td>Identify, Encode</td></tr><tr><td>Change y to i Rule</td><td>Identify, Encode</td></tr><tr><td>1-1-1 Doubling</td><td>Identify, Encode</td></tr><tr><td>Vowel Length</td><td>Identify</td></tr>
+  </table></div>
+
+  <h2>5. The 87 skills the diagnostic reports on today</h2>
+  <p>The diagnostic has its own list of skills, written before the registry existed. When a student finishes, the report says which of these 87 the student has, which they do not, and which to teach next. These names do not yet match the concepts and operations above. That is the gap the first shape closes: the diagnostic's skill map is regenerated with the registry's information added to it, so each of the 87 carries the concept and the operation it corresponds to.</p>
+  <p>For most of them the match is obvious from the name. "Blending Phonemes" is Phoneme × Blend. "Decoding CVC Words" is Closed Syllable × Decode. A few need the curriculum team to decide: skills that cover several concepts at once, like "Decoding Complex Single-Syllable Closed Words", and skills whose name gives no operation, like "Digraphs".</p>
+  <div class="cls"><div class="cl"><h3>Foundations <span class="count">25</span></h3><div class="chips"><span class="chip eng">Blending Phonemes</span><span class="chip eng">Blending Syllables</span><span class="chip eng">2-Sound Blends (initial and final)</span><span class="chip eng">3-Sound Blends (initial and final)</span><span class="chip eng">Consonant Letter-Sound Identification</span><span class="chip eng">Consonant Letter-Sound Production</span><span class="chip eng">Digraphs</span><span class="chip eng">Identifying Syllables</span><span class="chip eng">Long Vowel Letter-Sound Identification</span><span class="chip eng">Long Vowel Letter-Sound Production</span><span class="chip eng">Long Vowel Sounds</span><span class="chip eng">&quot;Other&quot; Vowel Letter-Sound Identification</span><span class="chip eng">&quot;Other&quot; Vowel Letter-Sound Production</span><span class="chip eng">&quot;Other&quot; Vowel Sounds</span><span class="chip eng">Phoneme Identification</span><span class="chip eng">R-Controlled Vowel Spelling Identification (see ar and say /ar/)</span><span class="chip eng">R-Controlled Vowel Spelling Production (hear /ar/ and write ar)</span><span class="chip eng">R-Controlled Vowel Sounds</span><span class="chip eng">Schwa</span><span class="chip eng">Segmenting Phonemes</span><span class="chip eng">Segmenting Syllables</span><span class="chip eng">Short Vowel Letter-Sound Identification</span><span class="chip eng">Short Vowel Letter-Sound Production</span><span class="chip eng">Short Vowel Sounds</span><span class="chip eng">Trigraphs</span></div></div><div class="cl"><h3>Decoding, by syllable type <span class="count">31</span></h3><div class="chips"><span class="chip eng">Decoding Consonant-Vowel-Consonant Words</span><span class="chip eng">Decoding Complex Multisyllabic Closed Syllable Words</span><span class="chip eng">Decoding Simple Multisyllabic Closed Syllable Words</span><span class="chip eng">Decoding Complex Single-Syllable Closed Syllable Words</span><span class="chip eng">Decoding Vowel-Consonant Words</span><span class="chip eng">Decoding Multisyllabic Words with Consonant-le &amp; Closed Syllables</span><span class="chip eng">Decoding Multisyllabic Words with Consonant-le &amp; Open Syllables</span><span class="chip eng">Decoding Multisyllabic Words with Consonant-le &amp; &quot;Other&quot; Vowel Syllables</span><span class="chip eng">Decoding Multisyllabic Words with Consonant-le &amp; R-Controlled Syllables</span><span class="chip eng">Decoding Multisyllabic Words with Consonant-le &amp; VCe Syllables</span><span class="chip eng">Decoding Multisyllabic Words with Consonant-le &amp; Vowel Team (long) Syllables</span><span class="chip eng">Decoding Complex Multisyllabic Open Syllable Words</span><span class="chip eng">Decoding Simple Multisyllabic Open Syllable Words</span><span class="chip eng">Decoding Complex Single-Syllable Open Syllable Words</span><span class="chip eng">Decoding Single-Syllable Open Syllable Words</span><span class="chip eng">Decoding Complex Multisyllabic Words with &quot;other&quot; (variant) Vowels</span><span class="chip eng">Decoding Simple Multisyllabic Words with &quot;other&quot; (variant) Vowels</span><span class="chip eng">Decoding Complex Single-Syllable words with &quot;other&quot; (variant) vowels</span><span class="chip eng">Decoding Single-Syllable words with &quot;other&quot; (variant) vowel</span><span class="chip eng">Decoding Complex Multisyllabic R-Controlled Vowel Words</span><span class="chip eng">Decoding Simple Multisyllabic R-Controlled Vowel Words</span><span class="chip eng">Decoding Complex Single-Syllable R-controlled Vowel Words</span><span class="chip eng">Decoding Single-Syllable R-Controlled Vowel Words</span><span class="chip eng">Decoding Complex Multisyllabic VCe Syllable Words</span><span class="chip eng">Decoding Simple Multisyllabic VCe Syllable Words</span><span class="chip eng">Decoding Complex Single-Syllable VCE Syllable Words</span><span class="chip eng">Decoding Single-Syllable VCE words</span><span class="chip eng">Decoding Complex Multisyllabic Vowel Team words (long vowels)</span><span class="chip eng">Decoding Simple Multisyllabic Vowel Team words (long vowels)</span><span class="chip eng">Decoding Complex Single-Syllable Vowel Team words (long vowels)</span><span class="chip eng">Decoding Single-Syllable Vowel Team words (long vowels)</span></div></div><div class="cl"><h3>Encoding, by syllable type <span class="count">31</span></h3><div class="chips"><span class="chip eng">Encoding Consonant-Vowel-Consonant Words</span><span class="chip eng">Encoding Complex Multisyllabic Closed Syllable Words</span><span class="chip eng">Encoding Simple Multisyllabic Closed Syllable Words</span><span class="chip eng">Encoding Complex Single-Syllable Closed Syllable Words</span><span class="chip eng">Encoding Vowel-Consonant Words</span><span class="chip eng">Encoding Multisyllabic Words with Consonant-le &amp; Closed Syllables</span><span class="chip eng">Encoding Multisyllabic Words with Consonant-le &amp; Open Syllables</span><span class="chip eng">Encoding Multisyllabic Words with Consonant-le &amp; Other Vowel Syllables</span><span class="chip eng">Encoding Multisyllabic Words with Consonant-le &amp; R-Controlled Syllables</span><span class="chip eng">Encoding Multisyllabic Words with Consonant-le &amp; VCe Syllables</span><span class="chip eng">Encoding Multisyllabic Words with Consonant-le &amp; Vowel Team (long) Syllables</span><span class="chip eng">Encoding Complex Multisyllabic Open Syllable Words</span><span class="chip eng">Encoding Simple Multisyllabic Open Syllable Words</span><span class="chip eng">Encoding Complex Single-Syllable Open Syllable Words</span><span class="chip eng">Encoding Single-Syllable Open Syllable Words</span><span class="chip eng">Encoding Complex Multisyllabic Words with &quot;other&quot; (variant) Vowels</span><span class="chip eng">Encoding Simple Multisyllabic Words with &quot;other&quot; (variant) Vowels</span><span class="chip eng">Encoding Complex Single-Syllable Words with &quot;other&quot; (variant) Vowels</span><span class="chip eng">Encoding Single-Syllable words with &quot;other&quot; (variant) vowel</span><span class="chip eng">Encoding Complex Multisyllabic R-Controlled Vowel Words</span><span class="chip eng">Encoding Simple Multisyllabic R-Controlled Vowel Words</span><span class="chip eng">Encoding Complex Single-Syllable R-controlled Vowel Words)</span><span class="chip eng">Encoding Single-Syllable R-Controlled Vowel Words</span><span class="chip eng">Encoding Complex Multisyllabic VCe Syllable Words</span><span class="chip eng">Encoding Simple Multisyllabic VCe Syllable Words</span><span class="chip eng">Encoding Complex Single-Syllable VCE Syllable Words</span><span class="chip eng">Encoding Single-Syllable VCE words</span><span class="chip eng">Encoding Complex Multisyllabic Vowel Team words (long vowels)</span><span class="chip eng">Encoding Simple Multisyllabic Vowel Team words (long vowels)</span><span class="chip eng">Encoding Complex Single-Syllable Vowel Team words (long vowels)</span><span class="chip eng">Encoding Single-Syllable Vowel Team words (long vowels)</span></div></div></div>
+
+  <div class="sources">
+    <b>Where this comes from</b>
+    <ul>
+      <li>Curriculum authoring tool: the skill registry's phonics seed (concepts, operations, part-of, admits, prerequisites, precedes, teach-with), read on 3 November 2026.</li>
+      <li>Platform: the diagnostic's skill map, 87 phonics and morphology entries.</li>
+    </ul>
+  </div>
+</div>
+
+</body></html>

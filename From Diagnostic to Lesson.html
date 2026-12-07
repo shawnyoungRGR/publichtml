@@ -1,0 +1,314 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>From Diagnostic to Lesson</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=Source+Sans+3:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: a single reading column (~68ch) with full-width bands for the mechanism diagram and the example cards. */
+:root {
+  --bg: #f6f4ee;
+  --surface: #fffdf8;
+  --surface-2: #eeeae0;
+  --fg: #1d2a2e;
+  --muted: #5b6b70;
+  --line: #d8d2c3;
+  --accent: #0f6b6e;
+  --accent-soft: #d9ecea;
+  --warn: #9a5b00;
+  --warn-soft: #f6e7c8;
+  --stop: #9b2f2f;
+  --stop-soft: #f3dcdc;
+  --engine: #3c5a9a;
+  --engine-soft: #dde5f5;
+  --registry: #6b4b9a;
+  --registry-soft: #e8dff3;
+  --display: "Newsreader", "Iowan Old Style", Georgia, serif;
+  --body: "Source Sans 3", "Segoe UI", Helvetica, Arial, sans-serif;
+  --mono: "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #15191b; --surface: #1d2326; --surface-2: #252c30; --fg: #e8e4da; --muted: #a2adb1; --line: #39434a;
+    --accent: #5fc2c0; --accent-soft: #163a3b; --warn: #e2a84a; --warn-soft: #3d2e12; --stop: #e07a7a; --stop-soft: #3f1f1f;
+    --engine: #8fa9e6; --engine-soft: #1f2a44; --registry: #b899e6; --registry-soft: #2c2140;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #15191b; --surface: #1d2326; --surface-2: #252c30; --fg: #e8e4da; --muted: #a2adb1; --line: #39434a;
+  --accent: #5fc2c0; --accent-soft: #163a3b; --warn: #e2a84a; --warn-soft: #3d2e12; --stop: #e07a7a; --stop-soft: #3f1f1f;
+  --engine: #8fa9e6; --engine-soft: #1f2a44; --registry: #b899e6; --registry-soft: #2c2140;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--fg); font-family: var(--body); font-size: 17px; line-height: 1.55; margin: 0; }
+.wrap { max-width: 980px; margin: 0 auto; padding-block: 40px 72px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+h1, h2, h3 { font-family: var(--display); font-weight: 500; line-height: 1.15; text-wrap: balance; margin: 0; }
+h1 { font-size: clamp(34px, 5vw, 50px); letter-spacing: -0.01em; }
+h2 { font-size: clamp(25px, 3.2vw, 32px); margin-top: 56px; padding-top: 18px; border-top: 1px solid var(--line); }
+h3 { font-size: 21px; }
+p { margin: 0; max-width: 68ch; }
+.stack > * + * { margin-top: 14px; }
+.eyebrow { font-family: var(--body); font-size: 12.5px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.lede { font-size: 20px; color: var(--fg); max-width: 62ch; }
+.muted { color: var(--muted); }
+code, .id { font-family: var(--mono); font-size: 0.86em; background: var(--surface-2); padding: 1px 5px; border-radius: 4px; white-space: nowrap; }
+.status { display: flex; gap: 12px; align-items: flex-start; flex-wrap: wrap; background: var(--warn-soft); border-left: 4px solid var(--warn); padding: 12px 16px; margin-top: 26px; max-width: 68ch; font-size: 15.5px; }
+.status b { color: var(--warn); }
+.two { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 18px; margin-top: 22px; }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 20px 22px; min-width: 0; }
+.panel.engine { border-top: 5px solid var(--engine); }
+.panel.registry { border-top: 5px solid var(--registry); }
+.panel h3 { margin-bottom: 6px; }
+.panel .who { font-size: 13px; color: var(--muted); margin-bottom: 12px; }
+.panel ul { margin: 10px 0 0; padding-left: 18px; }
+.panel li + li { margin-top: 6px; }
+.tag { display: inline-block; font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; padding: 2px 8px; border-radius: 999px; }
+.tag.engine { background: var(--engine-soft); color: var(--engine); }
+.tag.registry { background: var(--registry-soft); color: var(--registry); }
+table { border-collapse: collapse; width: 100%; font-size: 15.5px; }
+.tablewrap { overflow-x: auto; margin-top: 18px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
+th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-size: 12.5px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); font-weight: 600; background: var(--surface-2); }
+tr:last-child td { border-bottom: 0; }
+/* The mechanism: four stations with arrows, stacking on narrow screens */
+.flow { display: grid; grid-template-columns: 1fr auto 1fr auto 1fr auto 1fr; gap: 10px; align-items: stretch; margin-top: 24px; }
+.station { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 16px 16px 18px; min-width: 0; display: flex; flex-direction: column; gap: 8px; }
+.station .step { font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); }
+.station h3 { font-size: 19px; }
+.station p { font-size: 15px; color: var(--muted); }
+.station .ex { margin-top: auto; font-family: var(--mono); font-size: 12.5px; line-height: 1.45; background: var(--surface-2); border-radius: 6px; padding: 8px 10px; white-space: normal; overflow-wrap: anywhere; }
+.station.engine { border-top: 5px solid var(--engine); }
+.station.bridge { border-top: 5px solid var(--accent); }
+.station.registry { border-top: 5px solid var(--registry); }
+.station.lesson { border-top: 5px solid var(--fg); }
+.arrow { align-self: center; color: var(--muted); font-size: 26px; line-height: 1; padding: 0 2px; }
+@media (max-width: 760px) { .flow { grid-template-columns: 1fr; } .arrow { transform: rotate(90deg); justify-self: center; } }
+.gaps { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-top: 22px; }
+.gap { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 18px 20px; min-width: 0; }
+.gap h3 { font-size: 19px; margin-bottom: 6px; }
+.gap p { font-size: 15.5px; }
+/* Examples: each a card with four labelled rows */
+.ex-grid { display: grid; gap: 18px; margin-top: 22px; }
+.example { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+.example header { display: flex; gap: 12px; align-items: baseline; flex-wrap: wrap; padding: 16px 22px 12px; border-bottom: 1px solid var(--line); background: var(--surface-2); }
+.example header .num { font-family: var(--display); font-size: 30px; line-height: 1; color: var(--accent); font-weight: 500; min-width: 1.2em; }
+.example header h3 { font-size: 21px; }
+.example header .kind { margin-left: auto; }
+.rows { display: grid; grid-template-columns: 150px 1fr; }
+.rows > div { padding: 12px 22px; border-bottom: 1px solid var(--line); min-width: 0; font-size: 15.5px; }
+.rows > div:nth-last-child(-n+2) { border-bottom: 0; }
+.rows .k { font-size: 12.5px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); padding-top: 15px; }
+.rows .k.engine { color: var(--engine); } .rows .k.bridge { color: var(--accent); } .rows .k.registry { color: var(--registry); }
+.rows .v p + p { margin-top: 6px; }
+.teacher { background: var(--accent-soft); border-radius: 8px; padding: 10px 14px; font-style: italic; }
+.teacher.stop { background: var(--stop-soft); }
+.teacher.warn { background: var(--warn-soft); }
+@media (max-width: 560px) { .rows { grid-template-columns: 1fr; } .rows > div { border-bottom: 0; padding-block: 6px; } .rows .k { padding-top: 12px; } .rows .v { padding-bottom: 12px; border-bottom: 1px solid var(--line); } .rows > div:nth-last-child(-n+2) { border-bottom: 0; } }
+.kind.ok { background: var(--accent-soft); color: var(--accent); }
+.kind.warn { background: var(--warn-soft); color: var(--warn); }
+.kind.stop { background: var(--stop-soft); color: var(--stop); }
+.shapes { counter-reset: shape; list-style: none; padding: 0; margin: 20px 0 0; display: grid; gap: 10px; max-width: 72ch; }
+.shapes li { counter-increment: shape; position: relative; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px 14px 64px; }
+.shapes li::before { content: counter(shape); position: absolute; left: 18px; top: 14px; font-family: var(--display); font-size: 28px; line-height: 1; color: var(--accent); }
+.shapes li b { display: block; font-size: 17px; }
+.shapes li span { display: block; margin-top: 4px; font-size: 15.5px; color: var(--muted); }
+.check { list-style: none; padding: 0; margin: 20px 0 0; display: grid; gap: 10px; max-width: 72ch; }
+.check li { position: relative; padding-left: 32px; font-size: 16px; }
+.check li::before { content: ""; position: absolute; left: 0; top: 4px; width: 18px; height: 18px; border: 2px solid var(--accent); border-radius: 4px; }
+.sources { margin-top: 56px; padding-top: 18px; border-top: 1px solid var(--line); font-size: 14.5px; color: var(--muted); }
+.sources ul { padding-left: 18px; margin: 8px 0 0; }
+.sources li + li { margin-top: 4px; }
+a { color: var(--accent); }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+</style>
+
+<div class="wrap">
+  <div class="eyebrow">Recommendation engine · shared vocabulary</div>
+  <h1 style="margin-top:10px">From Diagnostic to Lesson</h1>
+  <p class="lede" style="margin-top:16px">How a skill the diagnostic says to teach next becomes a lesson a teacher can open. The word <em>skill</em> means two different things on the two sides, and the link between them is the diagnostic's skill map, regenerated with the registry's concepts and operations added to it.</p>
+  <div class="status"><span><b>Revised 3 November 2026 after the curriculum team's comments.</b> Sections 1 and 2 stand. Sections 3 to 8 now follow the agreed direction: the diagnostic's skill map is regenerated with the registry's information added to it, and three shapes follow. Context for the product owners on the Recommendation Engine framing brief. Companion pages: <a href="https://claude.ai/artifact/ErMkFic2sSiKG2rdbuYyRB">Concepts and Operations</a>, what the registry holds today, and <a href="https://claude.ai/artifact/5DuTMMMGcRStNBGv1h4Bn8">Recommendation Engine: Shapes</a>.</span></div>
+
+  <h2>1. Two meanings of "skill"</h2>
+  <div class="two">
+    <div class="panel engine">
+      <span class="tag engine">Diagnostic side</span>
+      <h3 style="margin-top:10px">A skill is a point on a map</h3>
+      <div class="who">The adaptive diagnostic, in the platform</div>
+      <p>To the diagnostic, a skill is a named point on a map of prerequisites: which skills must come before it, and which questions test it. The diagnostic never knows what a skill <em>means</em>. It only knows what comes before it and which answers count as evidence for it.</p>
+      <ul>
+        <li><b>87 skills</b>, each with an internal name such as <span class="id">pm.dec.closed.cvc</span> and a label such as "Decoding CVC Words"</li>
+        <li>Built from the curriculum team's Miro skill map (235 boxes; the 148 boxes that combine syllable types were folded into questions rather than kept as skills)</li>
+        <li>14 foundation skills, then one ladder per syllable type (closed, open, VCe, vowel team, r-controlled, other), plus consonant-le</li>
+      </ul>
+    </div>
+    <div class="panel registry">
+      <span class="tag registry">Curriculum side</span>
+      <h3 style="margin-top:10px">A skill is a concept × an operation</h3>
+      <div class="who">The skill registry, in the curriculum authoring tool</div>
+      <p>A concept is the thing being learned: short a, the digraph <em>sh</em>, a closed syllable. An operation is what the student does with it: identify, segment, blend, decode, encode. A skill is one operation applied to one concept. Words carry concepts; teaching routines carry operations; a skill is what you get when a lesson activity applies a routine to a concept.</p>
+      <ul>
+        <li><b>209 concepts × 5 operations</b>, with the prerequisites between concepts</li>
+        <li>Related concepts are grouped in clusters: "short vowels" groups short a to short u. A cluster is known when all its members are</li>
+        <li>Skills have no identifier of their own yet, and no link to the diagnostic's skills was planned in that build</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2>2. What a diagnostic report already gives us</h2>
+  <p>After a student finishes, the diagnostic produces one report. All of it exists today and is shown on the student's report page in the teacher app. The parts the recommendation will lean on are in bold.</p>
+  <div class="tablewrap"><table>
+    <tr><th>Part</th><th>What it says</th></tr>
+    <tr><td><b>Teach next</b></td><td>The skills the student is ready to learn now: not yet known, with everything before them known. Ordered most foundational first, each with a confidence.</td></tr>
+    <tr><td><b>Secure ground</b></td><td>The most recently secured skills, with nothing known built on them yet.</td></tr>
+    <tr><td>Verdict per skill</td><td>Known, not known, or undetermined, from the probability the diagnostic assigns. Plus how many other skills each one unlocks.</td></tr>
+    <tr><td><b>Evidence and splits</b></td><td>How many questions were asked on the skill and how many were right. For skills tested across word forms, the result per form: short a 3 of 3, short e 0 of 2, short i never asked.</td></tr>
+    <tr><td><b>Coverage notes</b></td><td>Warnings on a verdict: no question exists for this skill; it was inferred from other answers, never asked directly; fewer questions than the curriculum asks for.</td></tr>
+    <tr><td>Why the run stopped</td><td>Learned enough, three misses in a row, hit the question or time cap, ran out of questions.</td></tr>
+  </table></div>
+  <p class="muted" style="margin-top:14px">Not in the report: a score, a class view, any memory of earlier runs, or any lesson.</p>
+
+  <h2>3. How the two sides connect</h2>
+  <p>Three things already exist: the report, the diagnostic's skill map, and the unit index. The unit index is the list, kept in the registry, of what each unit and each lesson teaches, written as concepts and operations; the curriculum team builds it as the first units are written. The link between the three is the skill map itself, regenerated with the complementary information from the registry: each skill the diagnostic tests gains its concept, its operation and a word form, from the registry. No translation table, no change to what the diagnostic tests.</p>
+  <div class="flow">
+    <div class="station engine">
+      <span class="step">1 · Report</span>
+      <h3>Teach next</h3>
+      <p>The diagnostic names a skill, with a confidence and, where it applies, the result per word form.</p>
+      <div class="ex">Decoding CVC Words<br>confidence 88 %<br>short a 3/3 · short e 0/2</div>
+    </div>
+    <div class="arrow">→</div>
+    <div class="station bridge">
+      <span class="step">2 · Skill map</span>
+      <h3>Regenerated with the registry's information</h3>
+      <p>The map is rebuilt from the 87 skills, each one carrying its concept, its operation and, where one applies, a word form, taken from the registry. The report copies them onto its lines.</p>
+      <div class="ex">Decoding CVC Words<br>= closed syllable × decode<br>· form CVC</div>
+    </div>
+    <div class="arrow">→</div>
+    <div class="station registry">
+      <span class="step">3 · Unit index</span>
+      <h3>What teaches it</h3>
+      <p>For each concept and operation, the units and lessons that teach it. Already in the registry's language. The result per word form points at the member.</p>
+      <div class="ex">closed syllable × decode<br>→ Unit 1, lessons 3–5<br>short e → lesson 4</div>
+    </div>
+    <div class="arrow">→</div>
+    <div class="station lesson">
+      <span class="step">4 · Teacher</span>
+      <h3>A unit or a lesson to open</h3>
+      <p>Beside the report line, the content that teaches it. A link, not an assignment. Where the index has nothing yet, it says so.</p>
+      <div class="ex">Teach next: short e<br>Open Unit 1, lesson 4</div>
+    </div>
+  </div>
+
+  <h2>4. What has to be decided when the map is regenerated</h2>
+  <p>For most of the 87 skills, the registry's concept and operation are a direct reading of the label. Three things are not, and two of them belong to the curriculum team.</p>
+  <div class="gaps">
+    <div class="gap"><h3>Composite skills</h3><p>"Decoding complex single-syllable closed words" is decode on several concepts at once: closed syllable, blends, digraphs. The test: can a student who has every part still fail the whole? If yes, it stays one line of the report, listing several concepts. If no, it splits into its parts, which exist in the registry.</p></div>
+    <div class="gap"><h3>Labels that name no operation</h3><p>Digraphs, Trigraphs, Schwa, the vowel "Sounds", and "production" at letter level. The curriculum picks the operation: identify for the first group, since it comes before decode and encode; encode on a single letter for production, or another ruling.</p></div>
+    <div class="gap"><h3>What a recommendation points to</h3><p>A unit, a lesson, or both. Suggested reading: a unit is a placement ("start at unit 2"), a lesson is the day's work ("short e today"). A product decision, not a curriculum one.</p></div>
+  </div>
+  <p class="muted" style="margin-top:14px">Word shape is not a decision. "CVC", "complex single syllable", "multisyllabic" become a field on the entry.</p>
+
+  <h2>5. Seven worked examples</h2>
+  <p>Each example follows one diagnostic skill from the report line to what the teacher sees. Unit and lesson references are illustrative; the unit index is being written.</p>
+  <div class="ex-grid">
+
+    <article class="example">
+      <header><span class="num">1</span><h3>Blending Phonemes</h3><span class="tag kind ok">Direct reading</span></header>
+      <div class="rows">
+        <div class="k engine">Report says</div><div class="v"><p>Blending Phonemes is ready to learn, confidence 91 %. Phoneme Identification, which comes before it, is known.</p></div>
+        <div class="k bridge">Skill map entry</div><div class="v"><p>Concept <b>phoneme</b>, operation <b>blend</b>, no word form.</p></div>
+        <div class="k">Teacher sees</div><div class="v"><p class="teacher">Teach next: blending phonemes. Open Unit 1, lesson 1.</p></div>
+      </div>
+    </article>
+
+    <article class="example">
+      <header><span class="num">2</span><h3>Decoding CVC Words</h3><span class="tag kind ok">The result per word form points to the lesson</span></header>
+      <div class="rows">
+        <div class="k engine">Report says</div><div class="v"><p>Decoding CVC Words is ready to learn. Per word form: short a 3 of 3, short e 0 of 2, short i never asked.</p></div>
+        <div class="k bridge">Skill map entry</div><div class="v"><p>Concept <b>closed syllable</b>, operation <b>decode</b>, form <b>CVC</b>. In the registry, closed syllable contains short vowels, which contains short e. The result per word form points at that member.</p></div>
+        <div class="k">Teacher sees</div><div class="v"><p class="teacher">Decode CVC words. The student reads short a, misses short e. Open the lesson that teaches short e.</p></div>
+      </div>
+    </article>
+
+    <article class="example">
+      <header><span class="num">3</span><h3>Encoding CVC Words</h3><span class="tag kind ok">Spelling, with a lesson already in the player</span></header>
+      <div class="rows">
+        <div class="k engine">Report says</div><div class="v"><p>Encoding CVC Words is ready to learn. Decoding CVC Words is on secure ground.</p></div>
+        <div class="k bridge">Skill map entry</div><div class="v"><p>Concept <b>closed syllable</b>, operation <b>encode</b>, form <b>CVC</b>.</p></div>
+        <div class="k">Teacher sees</div><div class="v"><p class="teacher">Spell CVC words. The student already reads them. Open Build a Word, short-vowel words.</p></div>
+      </div>
+    </article>
+
+    <article class="example">
+      <header><span class="num">4</span><h3>Decoding Complex Single-Syllable Closed Words</h3><span class="tag kind warn">Composite: needs a curriculum ruling</span></header>
+      <div class="rows">
+        <div class="k engine">Report says</div><div class="v"><p>Decoding Complex Single-Syllable Closed Words is ready to learn.</p></div>
+        <div class="k bridge">Skill map entry</div><div class="v"><p>Concepts <b>closed syllable + blends + digraphs</b>, operation <b>decode</b>, form: one syllable with a blend or a digraph. The curriculum rules whether it stays one line or splits into blends and digraphs. If it splits, the index returns their lessons in the registry's order: 2-sound blends, then 3-sound blends, then digraph blends.</p></div>
+        <div class="k">Teacher sees</div><div class="v"><p class="teacher">Either one line, "complex closed words", with a short ordered list of lessons, or three lines with one lesson each. Which one is the ruling.</p></div>
+      </div>
+    </article>
+
+    <article class="example">
+      <header><span class="num">5</span><h3>Digraphs</h3><span class="tag kind warn">The label names no operation</span></header>
+      <div class="rows">
+        <div class="k engine">Report says</div><div class="v"><p>Digraphs is ready to learn.</p></div>
+        <div class="k bridge">Skill map entry</div><div class="v"><p>Concept <b>digraph</b>, a cluster of seven. Operation to decide: <b>identify</b>, the first of the three, since reading and spelling digraphs belong to example 4's skill.</p></div>
+        <div class="k">Teacher sees</div><div class="v"><p class="teacher">Digraphs. Open the lesson that introduces digraphs.</p></div>
+      </div>
+    </article>
+
+    <article class="example">
+      <header><span class="num">6</span><h3>Short Vowel Letter-Sound Production</h3><span class="tag kind warn">"Production" is not an operation</span></header>
+      <div class="rows">
+        <div class="k engine">Report says</div><div class="v"><p>Short Vowel Letter-Sound Production is ready to learn. The skill means "hear /a/, write a".</p></div>
+        <div class="k bridge">Skill map entry</div><div class="v"><p>Concept <b>short vowels</b>. Operation to decide: <b>encode</b> on a single letter, unless the curriculum rules otherwise. Until it is decided, the skill has no registry name.</p></div>
+        <div class="k">Teacher sees</div><div class="v"><p class="teacher warn">No lesson linked to this skill yet.</p></div>
+      </div>
+    </article>
+
+    <article class="example">
+      <header><span class="num">7</span><h3>Decoding Single-Syllable VCe Words</h3><span class="tag kind stop">More Info Needed, from the report alone</span></header>
+      <div class="rows">
+        <div class="k engine">Report says</div><div class="v"><p>Decoding Single-Syllable VCe Words is ready to learn, but with confidence 42 %: Long Vowel Sounds, which comes before it, is undetermined and carries the note "inferred from other answers, never asked".</p></div>
+        <div class="k bridge">Skill map entry</div><div class="v"><p>Concept <b>VCe syllable</b>, operation <b>decode</b>. The entry is fine; the confidence is under the threshold.</p></div>
+        <div class="k">Teacher sees</div><div class="v"><p class="teacher stop">No recommendation yet: the diagnostic has not gathered enough evidence on long vowel sounds.</p></div>
+      </div>
+    </article>
+  </div>
+
+  <h2>6. What the examples show</h2>
+  <div class="stack" style="margin-top:18px">
+    <p><b>The result per word form is what names the right lesson.</b> It takes the recommendation from "short vowels" down to "short e". Without it, every closed-syllable recommendation would name the whole family.</p>
+    <p><b>Only a handful of entries need a ruling.</b> The composites, and the labels that name no operation, like examples 4 to 6. The rest is a direct reading of the label, like examples 1 to 3.</p>
+    <p><b>"More Info Needed" costs nothing to build.</b> Example 7 comes entirely from what the report already says: the confidence, and the reason a skill stayed undetermined. The work is the wording for teachers.</p>
+  </div>
+
+  <h2>7. The shapes, in order</h2>
+  <p>Three shapes, the second being the one in the framing brief. Full detail, owners and done-when in <a href="https://claude.ai/artifact/5DuTMMMGcRStNBGv1h4Bn8">Recommendation Engine: Shapes</a>.</p>
+  <ol class="shapes">
+    <li><b>One skill language, and what a recommendation points to.</b><span>Regenerate the diagnostic's skill map with the complementary information from the registry: each of the 87 skills gains its concept, operation and word form, under the registry's ids. Rule the composites. Decide unit or lesson. The platform reads the unit index and the report carries the registry's names. Nothing changes in what the diagnostic tests.</span></li>
+    <li><b>Individual recommendations on the report.</b><span>A current profile per student. Beside each "teach next" line, the unit or lesson that teaches it. "More Info Needed" with its reason where the diagnostic did not settle. Nothing assigned, nothing recorded.</span></li>
+    <li><b>Suggested student groupings.</b><span>From the profiles of a class, which students share a next skill or a placement unit. A suggestion the teacher sees, not a group the platform stores. Group management is its own shape, outside this sequence.</span></li>
+  </ol>
+  <p style="margin-top:16px">Out of this list: the real phonics diagnostic replacing the demo, which belongs to the diagnostic's own roadmap; mechanical lesson composition from a profile; the class "next lesson".</p>
+
+  <h2>8. Where this stands</h2>
+  <div class="stack" style="margin-top:18px">
+    <p><b>The diagnostic's skill map is regenerated with the registry's information added to it.</b> The curriculum team's proposal, adopted on 3 November: no separate mapping table. The 87 skills stay what the diagnostic tests; the map is rebuilt with each skill's concept, operation and word form from the registry, under the registry's ids, checked when the map is compiled, and rebuilt again when the registry changes.</p>
+    <p><b>The composites and the labels without an operation are the curriculum's rulings.</b> Per skill, by the curriculum team, recorded with the registry's other rulings.</p>
+    <p><b>Lesson composition is out of scope for the platform for now.</b> The units are written, then indexed. The platform recommends what the index holds.</p>
+    <p><b>Groups leave the brief.</b> What a group is, who creates it and how it lives is framed on its own. Shape 3 only suggests.</p>
+  </div>
+
+  <div class="sources">
+    <b>Where this comes from</b>
+    <ul>
+      <li>Platform: the diagnostic report spec, the phonics skill map port, and the diagnostic's skill list.</li>
+      <li>Curriculum authoring tool: the skill registry spec (29 October 2026) and its phonics content.</li>
+      <li>The Unit 1 Content Model and the T2 Content Tools meeting notes of 23 October 2026.</li>
+      <li>Framing Brief: Recommendation Engine.</li>
+    </ul>
+  </div>
+</div>
+
+</body></html>
